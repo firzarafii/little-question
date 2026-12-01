@@ -124,6 +124,66 @@ button:active {
   width: 100%;
 }
 
+/* Surat slide */
+.letter-content {
+  min-height: 125px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.letter-text {
+  font-size: 17px;
+  line-height: 1.8;
+  margin: 0;
+  opacity: 1;
+  transition: opacity .7s ease;
+}
+
+.letter-text.fade-out {
+  opacity: 0;
+}
+
+.letter-controls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-top: 25px;
+}
+
+.letter-controls span {
+  font-size: 14px;
+  color: #704454;
+}
+
+.heart-button {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  background: #e98ba9;
+  color: white;
+  font-size: 23px;
+  box-shadow: 0 4px 12px #e98ba955;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.heart-button:active {
+  transform: scale(.9);
+}
+
+.done-message {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 18px;
+  color: #a45d76;
+}
+
+/* Animasi hati melayang */
 .floating {
   position: fixed;
   bottom: -30px;
@@ -170,11 +230,11 @@ button:active {
   <!-- HALAMAN 1 -->
   <section id="page1">
     <div class="heart">💌</div>
-    <h1>Hai, Kamu!</h1>
+    <h1>Hai, Viaa!</h1>
     <p>
-      Ada sesuatu yang ingin aku sampaikan.
-      Tapi sebelumnya, kamu harus membuka
-      surat kecil ini terlebih dahulu.
+      Ada sesuatu yang pengen aku sampaikan
+      Tapi sebelumnya, kamu harus buka
+      surat kecil ini dulu yaa ❤️
     </p>
     <button class="yes" onclick="nextPage(2)">
       Buka Surat ❤️
@@ -186,30 +246,31 @@ button:active {
     <div class="heart">💗</div>
     <h1>Sebuah Teka-Teki</h1>
     <p>
-      Ada seseorang yang selalu berhasil
-      membuat hari-hariku terasa lebih indah.
+      Ada orang yang ngasih tantangan ke aku
+      Buat bikin website ini, yang tujuannya buat
+      nembak seseorang itu
       <br><br>
-      Bisakah kamu menebak siapa orang itu?
+      Kamu tau ga, siapa orang itu?
     </p>
 
     <button class="yes" onclick="nextPage(3)">
-      IYA ❤️
+      IYA, AKU TAU
     </button>
 
     <button class="no" onclick="showError()">
-      TIDAK
+      ADUH, GA TAU NIH
     </button>
   </section>
 
   <!-- HALAMAN 3 -->
   <section id="page3" class="hidden">
     <div class="heart">🥺</div>
-    <h1>Ada Satu Pertanyaan Lagi...</h1>
+    <h1>Ada Satu Pertanyaan Lagi nih...</h1>
     <p>
       Aku ingin terus menciptakan banyak
       kenangan indah bersamamu.
       <br><br>
-      Jadi, maukah kamu terus bersamaku?
+      Jadi, maukah kamu terus bersamaku, viaa??
     </p>
 
     <button class="yes" onclick="nextPage(4)">
@@ -217,22 +278,35 @@ button:active {
     </button>
 
     <button class="no" onclick="showError()">
-      TIDAK
+      GA AH MALES!
     </button>
   </section>
 
-  <!-- HALAMAN 4 -->
+  <!-- HALAMAN 4: SURAT 8 SLIDE -->
   <section id="page4" class="hidden">
     <div class="heart">❤️</div>
-    <h1>YEAY! AKU SENANG!</h1>
-    <p>
-      Terima kasih sudah memilih iya.
-      <br><br>
-      Semoga kita bisa terus bersama,
-      melewati banyak cerita, dan
-      menciptakan kenangan indah lainnya.
-      <br><br>
-      Dengan penuh rasa sayang. ❤️
+    <h1>YEAY! AKU SENENG!</h1>
+
+    <div class="letter-content">
+      <p id="letterText" class="letter-text">
+        Halo viaa...
+      </p>
+    </div>
+
+    <div class="letter-controls">
+      <span id="nextLabel">Lanjut</span>
+      <button
+        id="nextLetterButton"
+        class="heart-button"
+        onclick="nextLetter()"
+        aria-label="Lanjut ke bagian berikutnya"
+      >
+        ♥
+      </button>
+    </div>
+
+    <p id="doneMessage" class="done-message hidden">
+      Surat sudah selesai. Kamu bisa menutup tab ini sekarang ❤️
     </p>
   </section>
 
@@ -276,7 +350,64 @@ function closeError() {
     .classList.add("hidden");
 }
 
-// Animasi hati
+/* Isi surat: 8 slide */
+const letterSlides = [
+  "Halo viaa...",
+  "Inget kan kemaren kamu ngasih aku syarat",
+  'Kata kamu aku disuruh buat web buat nembak kamu, katanya "biar beda dari yang lain"',
+  "Aku terima tantangan dan syarat kamu",
+  "Sekarang udah jadi nih web nya, kamu pun udah jawab kan",
+  "Aku tebak pasti jawabannya iya semua kann",
+  "hehe, MAKASIH YAA UDAH BUKA WEB NYAA",
+  "LOVEE YOUUU VIAAAKUU"
+];
+
+let currentSlide = 0;
+let isChangingSlide = false;
+
+function nextLetter() {
+  if (isChangingSlide) return;
+
+  // Jika sudah di slide terakhir
+  if (currentSlide === letterSlides.length - 1) {
+    document.getElementById("nextLabel").textContent = "Selesai";
+    document.getElementById("nextLetterButton").style.display = "none";
+    document.getElementById("doneMessage").classList.remove("hidden");
+    return;
+  }
+
+  isChangingSlide = true;
+
+  const letterText = document.getElementById("letterText");
+
+  // Efek teks menghilang
+  letterText.classList.add("fade-out");
+
+  setTimeout(() => {
+    currentSlide++;
+
+    // Ganti teks tanpa mengganti halaman
+    letterText.textContent = letterSlides[currentSlide];
+
+    // Efek teks muncul kembali
+    letterText.classList.remove("fade-out");
+
+    isChangingSlide = false;
+
+    // Atur label tombol saat slide terakhir
+    if (currentSlide === letterSlides.length - 1) {
+      document.getElementById("nextLabel").textContent = "Tutup Website";
+      document.getElementById("nextLetterButton").innerHTML = "♥";
+      document.getElementById("nextLetterButton").setAttribute(
+        "aria-label",
+        "Selesaikan surat"
+      );
+    }
+
+  }, 700);
+}
+
+// Animasi hati melayang
 function createHeart() {
   const heart = document.createElement("div");
 
