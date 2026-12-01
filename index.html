@@ -150,6 +150,7 @@ button:active {
   align-items: center;
   gap: 8px;
   margin-top: 25px;
+  min-height: 48px;
 }
 
 .letter-controls span {
@@ -180,6 +181,7 @@ button:active {
   font-size: 14px;
   line-height: 1.6;
   margin-top: 18px;
+  margin-bottom: 0;
   color: #a45d76;
 }
 
@@ -194,7 +196,9 @@ button:active {
 }
 
 @keyframes beat {
-  50% { transform: scale(1.15); }
+  50% {
+    transform: scale(1.15);
+  }
 }
 
 @keyframes floatUp {
@@ -216,9 +220,17 @@ button:active {
 }
 
 @media(max-width:400px) {
-  h1 { font-size: 23px; }
-  p { font-size: 15px; }
-  .card { padding: 30px 20px; }
+  h1 {
+    font-size: 23px;
+  }
+
+  p {
+    font-size: 15px;
+  }
+
+  .card {
+    padding: 30px 20px;
+  }
 }
 </style>
 </head>
@@ -230,21 +242,27 @@ button:active {
   <!-- HALAMAN 1 -->
   <section id="page1">
     <div class="heart">💌</div>
+
     <h1>Hai, Viaa!</h1>
+
     <p>
       Ada sesuatu yang pengen aku sampaikan
       Tapi sebelumnya, kamu harus buka
       surat kecil ini dulu yaa ❤️
     </p>
+
     <button class="yes" onclick="nextPage(2)">
       Buka Surat ❤️
     </button>
   </section>
 
+
   <!-- HALAMAN 2 -->
   <section id="page2" class="hidden">
     <div class="heart">💗</div>
+
     <h1>Sebuah Teka-Teki</h1>
+
     <p>
       Ada orang yang ngasih tantangan ke aku
       Buat bikin website ini, yang tujuannya buat
@@ -262,10 +280,13 @@ button:active {
     </button>
   </section>
 
+
   <!-- HALAMAN 3 -->
   <section id="page3" class="hidden">
     <div class="heart">🥺</div>
+
     <h1>Ada Satu Pertanyaan Lagi nih...</h1>
+
     <p>
       Aku ingin terus menciptakan banyak
       kenangan indah bersamamu.
@@ -282,9 +303,11 @@ button:active {
     </button>
   </section>
 
+
   <!-- HALAMAN 4: SURAT 8 SLIDE -->
   <section id="page4" class="hidden">
     <div class="heart">❤️</div>
+
     <h1>YEAY! AKU SENENG!</h1>
 
     <div class="letter-content">
@@ -295,6 +318,7 @@ button:active {
 
     <div class="letter-controls">
       <span id="nextLabel">Lanjut</span>
+
       <button
         id="nextLetterButton"
         class="heart-button"
@@ -312,26 +336,35 @@ button:active {
 
 </div>
 
+
 <!-- POPUP ERROR -->
 <div id="errorScreen" class="error-screen hidden">
   <div class="error-box">
+
     <div class="error-icon">⚠️</div>
+
     <h2>Terjadi Kesalahan!</h2>
+
     <p>
-      <b>Error 404</b><br><br>
+      <b>Error 404</b>
+      <br><br>
       Jawaban yang kamu pilih tidak tersedia
       dalam sistem.
       <br><br>
       Silakan coba pilih jawaban lainnya. ❤️
     </p>
+
     <button onclick="closeError()">
       COBA LAGI
     </button>
+
   </div>
 </div>
 
+
 <script>
 
+// Perpindahan halaman
 function nextPage(number) {
   document.querySelectorAll(".card section")
     .forEach(page => page.classList.add("hidden"));
@@ -340,6 +373,8 @@ function nextPage(number) {
     .classList.remove("hidden");
 }
 
+
+// Popup error
 function showError() {
   document.getElementById("errorScreen")
     .classList.remove("hidden");
@@ -350,7 +385,8 @@ function closeError() {
     .classList.add("hidden");
 }
 
-/* Isi surat: 8 slide */
+
+// Isi surat: 8 slide
 const letterSlides = [
   "Halo viaa...",
   "Inget kan kemaren kamu ngasih aku syarat",
@@ -365,54 +401,59 @@ const letterSlides = [
 let currentSlide = 0;
 let isChangingSlide = false;
 
+
+// Pergantian slide surat
 function nextLetter() {
+
   if (isChangingSlide) return;
 
-  // Jika sudah di slide terakhir
-  if (currentSlide === letterSlides.length - 1) {
-    document.getElementById("nextLabel").textContent = "Selesai";
-    document.getElementById("nextLetterButton").style.display = "none";
-    document.getElementById("doneMessage").classList.remove("hidden");
-    return;
-  }
+  // Berhenti jika sudah mencapai slide terakhir
+  if (currentSlide >= letterSlides.length - 1) return;
 
   isChangingSlide = true;
 
   const letterText = document.getElementById("letterText");
 
-  // Efek teks menghilang
+  // Teks menghilang perlahan
   letterText.classList.add("fade-out");
 
   setTimeout(() => {
+
     currentSlide++;
 
-    // Ganti teks tanpa mengganti halaman
+    // Mengganti isi teks
     letterText.textContent = letterSlides[currentSlide];
 
-    // Efek teks muncul kembali
+    // Teks muncul kembali
     letterText.classList.remove("fade-out");
 
     isChangingSlide = false;
 
-    // Atur label tombol saat slide terakhir
+    // Jika sudah sampai slide terakhir
     if (currentSlide === letterSlides.length - 1) {
-      document.getElementById("nextLabel").textContent = "Tutup Website";
-      document.getElementById("nextLetterButton").innerHTML = "♥";
-      document.getElementById("nextLetterButton").setAttribute(
-        "aria-label",
-        "Selesaikan surat"
-      );
+
+      // Mengubah tulisan menjadi From -F
+      document.getElementById("nextLabel").textContent = "From -F";
+
+      // Menghilangkan tombol hati
+      document.getElementById("nextLetterButton").style.display = "none";
+
+      // Menampilkan pesan penutup
+      document.getElementById("doneMessage").classList.remove("hidden");
     }
 
   }, 700);
 }
 
+
 // Animasi hati melayang
 function createHeart() {
+
   const heart = document.createElement("div");
 
   heart.className = "floating";
   heart.innerHTML = "♥";
+
   heart.style.left = Math.random() * 100 + "vw";
   heart.style.fontSize = (15 + Math.random() * 20) + "px";
   heart.style.animationDuration = (4 + Math.random() * 4) + "s";
