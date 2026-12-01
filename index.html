@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sebuah Pertanyaan Untukmu ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #ffe4ec, #fff0f5);
+  overflow: hidden;
+  color: #704454;
+}
+
+.card {
+  width: 90%;
+  max-width: 390px;
+  padding: 35px 25px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 10px 40px #d98da533;
+  position: relative;
+  z-index: 2;
+}
+
+.heart {
+  font-size: 55px;
+  margin-bottom: 20px;
+  animation: beat 1.2s infinite;
+}
+
+h1 {
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+button {
+  border: none;
+  padding: 13px 25px;
+  border-radius: 30px;
+  font-size: 15px;
+  cursor: pointer;
+  margin: 5px;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+.yes {
+  background: #e98ba9;
+  color: white;
+}
+
+.no {
+  background: #f3e4ea;
+  color: #704454;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Layar error */
+.error-screen {
+  position: fixed;
+  inset: 0;
+  background: rgba(60, 30, 43, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  padding: 20px;
+}
+
+.error-box {
+  width: 100%;
+  max-width: 330px;
+  background: white;
+  padding: 30px 22px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 40px #0002;
+  animation: popup .3s ease;
+}
+
+.error-icon {
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+
+.error-box h2 {
+  color: #d95370;
+  margin-bottom: 12px;
+}
+
+.error-box p {
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.error-box button {
+  background: #e98ba9;
+  color: white;
+  width: 100%;
+}
+
+.floating {
+  position: fixed;
+  bottom: -30px;
+  animation: floatUp 6s linear forwards;
+  opacity: .5;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.15); }
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes popup {
+  from {
+    opacity: 0;
+    transform: scale(.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media(max-width:400px) {
+  h1 { font-size: 23px; }
+  p { font-size: 15px; }
+  .card { padding: 30px 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <!-- HALAMAN 1 -->
+  <section id="page1">
+    <div class="heart">💌</div>
+    <h1>Hai, Kamu!</h1>
+    <p>
+      Ada sesuatu yang ingin aku sampaikan.
+      Tapi sebelumnya, kamu harus membuka
+      surat kecil ini terlebih dahulu.
+    </p>
+    <button class="yes" onclick="nextPage(2)">
+      Buka Surat ❤️
+    </button>
+  </section>
+
+  <!-- HALAMAN 2 -->
+  <section id="page2" class="hidden">
+    <div class="heart">💗</div>
+    <h1>Sebuah Teka-Teki</h1>
+    <p>
+      Ada seseorang yang selalu berhasil
+      membuat hari-hariku terasa lebih indah.
+      <br><br>
+      Bisakah kamu menebak siapa orang itu?
+    </p>
+
+    <button class="yes" onclick="nextPage(3)">
+      IYA ❤️
+    </button>
+
+    <button class="no" onclick="showError()">
+      TIDAK
+    </button>
+  </section>
+
+  <!-- HALAMAN 3 -->
+  <section id="page3" class="hidden">
+    <div class="heart">🥺</div>
+    <h1>Ada Satu Pertanyaan Lagi...</h1>
+    <p>
+      Aku ingin terus menciptakan banyak
+      kenangan indah bersamamu.
+      <br><br>
+      Jadi, maukah kamu terus bersamaku?
+    </p>
+
+    <button class="yes" onclick="nextPage(4)">
+      IYA, MAU! ❤️
+    </button>
+
+    <button class="no" onclick="showError()">
+      TIDAK
+    </button>
+  </section>
+
+  <!-- HALAMAN 4 -->
+  <section id="page4" class="hidden">
+    <div class="heart">❤️</div>
+    <h1>YEAY! AKU SENANG!</h1>
+    <p>
+      Terima kasih sudah memilih iya.
+      <br><br>
+      Semoga kita bisa terus bersama,
+      melewati banyak cerita, dan
+      menciptakan kenangan indah lainnya.
+      <br><br>
+      Dengan penuh rasa sayang. ❤️
+    </p>
+  </section>
+
+</div>
+
+<!-- POPUP ERROR -->
+<div id="errorScreen" class="error-screen hidden">
+  <div class="error-box">
+    <div class="error-icon">⚠️</div>
+    <h2>Terjadi Kesalahan!</h2>
+    <p>
+      <b>Error 404</b><br><br>
+      Jawaban yang kamu pilih tidak tersedia
+      dalam sistem.
+      <br><br>
+      Silakan coba pilih jawaban lainnya. ❤️
+    </p>
+    <button onclick="closeError()">
+      COBA LAGI
+    </button>
+  </div>
+</div>
+
+<script>
+
+function nextPage(number) {
+  document.querySelectorAll(".card section")
+    .forEach(page => page.classList.add("hidden"));
+
+  document.getElementById("page" + number)
+    .classList.remove("hidden");
+}
+
+function showError() {
+  document.getElementById("errorScreen")
+    .classList.remove("hidden");
+}
+
+function closeError() {
+  document.getElementById("errorScreen")
+    .classList.add("hidden");
+}
+
+// Animasi hati
+function createHeart() {
+  const heart = document.createElement("div");
+
+  heart.className = "floating";
+  heart.innerHTML = "♥";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 20) + "px";
+  heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 700);
+
+</script>
+
+</body>
+</html>
